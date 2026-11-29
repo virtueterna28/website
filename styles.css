@@ -331,3 +331,30 @@
   .royal-decree.celebrate { animation: none; }
   .royal-message { transition-duration: .01ms; }
 }
+
+/* Royal navy-and-gold scrollbar styling. */
+html {
+  scrollbar-color: #c8a45c #101936;
+  scrollbar-width: thin;
+}
+
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+::-webkit-scrollbar-track {
+  background: #101936;
+  border-left: 1px solid #c8a45c55;
+}
+::-webkit-scrollbar-thumb {
+  border: 2px solid #101936;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #f4d98e, #a77c32);
+  box-shadow: inset 0 0 3px #fff3c455;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #fff0b3, #c8a45c);
+}
+::-webkit-scrollbar-corner {
+  background: #101936;
+}
