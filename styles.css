@@ -2,7 +2,7 @@
 .page:before {
   background:
     linear-gradient(rgba(5, 12, 38, 0.42), rgba(5, 12, 38, 0.42)),
-    url("https://github.com/virtueterna28/web/blob/main/mentahan%20aset%20web/Beranda/coban%20talun%20veterna.png?raw=true") center / cover fixed,
+    url("https://res.cloudinary.com/oce0lebd/image/upload/v1796031168/coban_talun_veterna-300kb.jpg") center / cover fixed,
     repeating-linear-gradient(135deg, #ffffff08 0 1px, transparent 1px 5px) !important;
 }
 
