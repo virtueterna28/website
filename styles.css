@@ -407,3 +407,36 @@ html {
 ::-webkit-scrollbar-corner {
   background: #101936;
 }
+
+/* Royal frame for the community comments embed. */
+.royal-comments-section {
+  color: #f5edda;
+  background: linear-gradient(135deg, #111936, #30243d) !important;
+}
+.royal-comments-section .section-head h2 {
+  color: #f4d98e;
+  text-shadow: 0 2px 16px #e0bf724d;
+}
+.royal-comments-section .section-head p {
+  color: #e5dfd0;
+}
+.royal-comments-frame {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: clamp(14px, 3vw, 28px);
+  border: 1px solid #c8a45c;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #202a4a, #30243d);
+  box-shadow: 0 16px 40px #0006, inset 0 0 22px #e0bf7218;
+}
+.royal-comments-frame .powr-comments {
+  min-height: 220px;
+  color: #f5edda;
+}
+.royal-comments-frame iframe {
+  max-width: 100%;
+  border-radius: 12px;
+}
+@media (max-width: 600px) {
+  .royal-comments-frame { padding: 12px; border-radius: 15px; }
+}
