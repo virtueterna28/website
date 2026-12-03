@@ -433,10 +433,37 @@ html {
   min-height: 220px;
   color: #f5edda;
 }
-.royal-comments-frame iframe {
-  max-width: 100%;
-  border-radius: 12px;
-}
-@media (max-width: 600px) {
+ .royal-comments-frame iframe {
+   max-width: 100%;
+   border-radius: 12px;
+ }
+ .bug-report-box {
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   gap: 20px;
+   max-width: 900px;
+   margin: 24px auto 0;
+   padding: 20px 24px;
+   border: 1px solid #c8a45c;
+   border-radius: 16px;
+   background: #ffffff0b;
+ }
+ .bug-report-box h3 {
+   margin: 0 0 6px;
+   color: #f4d98e;
+   font-family: "Playfair Display", serif;
+ }
+ .bug-report-box p {
+   margin: 0;
+   color: #e5dfd0;
+   line-height: 1.6;
+   font-size: .92rem;
+ }
+ 
+ @media (max-width: 600px) {
+   .bug-report-box { align-items: flex-start; flex-direction: column; padding: 18px; }
+   .royal-comments-frame { padding: 12px; border-radius: 15px; }
+ }
   .royal-comments-frame { padding: 12px; border-radius: 15px; }
 }
