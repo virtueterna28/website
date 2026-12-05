@@ -263,6 +263,19 @@
         </nav>
        </div>
              </section>
+               <section class="section section-tint website-rules-section" aria-labelledby="website-rules-title">
+        <div class="content-wrap split reveal">
+         <div>
+          <div class="eyebrow">Panduan Pengunjung</div>
+          <h2 id="website-rules-title" style="font-family:'Playfair Display',serif;font-size:2.5rem">Aturan-aturan Website</h2>
+          <hr class="gold-rule">
+         </div>
+         <div>
+          <p class="copy">Sebelum menjelajahi website Veterna, silakan membaca syarat dan ketentuan agar penggunaan situs tetap nyaman dan sesuai aturan.</p>
+          <a class="btn btn-primary" href="https://s-k.virtueterna28.workers.dev/" target="_blank" rel="noopener noreferrer">Baca Syarat dan Ketentuan ↗</a>
+         </div>
+        </div>
+       </section>
        <section class="section royal-comments-section" aria-labelledby="royal-comments-title">
         <div class="content-wrap">
          <div class="section-head">
@@ -339,16 +352,20 @@
        </div>
        <div id="galleryGrid" class="masonry" aria-label="Galeri foto Veterna"></div>
       </div>
-      <section class="section white">
-  <div class="content-wrap">
-    <div class="section-head">
-      <div class="eyebrow">
-        maaf jikalau banyak bag di halaman galery ini, karena masih versi beta.
+  <div class="">
       </div>
-
-      </div>
-     </section>
-        <section class="section section-tint" id="only-vens-section">
+              </section>
+         <section class="section white" id="dormitory-gallery">
+          <div class="content-wrap">
+           <div class="section-head">
+            <div class="eyebrow">Dokumentasi Asrama</div>
+            <h2>Dormitory</h2>
+            <p>Dokumentasi suasana dan kebersamaan di asrama dan sekolah pada masa angkatan Veterna.</p>
+           </div>
+           <div id="dormitoryGalleryGrid" class="masonry" aria-label="Galeri foto Dormitory"></div>
+          </div>
+         </section>
+         <section class="section section-tint" id="only-vens-section">
         <div class="content-wrap split reveal">
         <div>
          <div class="eyebrow">
@@ -379,7 +396,7 @@
 
     <img
       class="asset-image ratio-video"
-      src="https://github.com/virtueterna28/web/blob/main/mentahan%20aset%20web/gallery/foto%20perwakilan%20kelas%20.png?raw=true"
+      src="https://res.cloudinary.com/oce0lebd/image/upload/v1796437468/foto_perwakilan_kelas-100kb.jpg"
       alt="Foto perwakilan kelas Veterna"
       loading="lazy"
     >
@@ -915,6 +932,20 @@ const CONFIG = {
     caption: "Perwakilan kelas Veterna"
   }
 ],
+  // Tambahkan foto Dormitory di sini dengan format { src, alt, caption }.
+  dormitoryPhotos: [
+    {
+      src: "https://raw.githubusercontent.com/virtueterna28/v-cloud/refs/heads/main/33984.png",
+      alt: "Foto Dormitory Veterna",
+      caption: "Suasana Dormitory Veterna"
+    },
+    {
+      src: "https://raw.githubusercontent.com/virtueterna28/v-cloud/refs/heads/main/33984.png",
+      alt: "Foto Dormitory Veterna",
+      caption: "Suasana Dormitory Veterna"
+    }
+    
+  ],
   outfits:[
     {title:"Baju Veterna",desc:"Baju resmi angkata veterna yang digunakan dalam acara penting angkatan.",left:"https://raw.githubusercontent.com/virtueterna28/v-cloud/refs/heads/main/33983.png",right:"https://raw.githubusercontent.com/virtueterna28/v-cloud/refs/heads/main/33983.png"},
     {title:"Seragam Sekolah · Senin–Selasa",desc:"Seragam SMA yang menggunakan jas berdasi biru dan songkak hitam .",left:"https://raw.githubusercontent.com/virtueterna28/v-cloud/refs/heads/main/33983.png",right:"https://raw.githubusercontent.com/virtueterna28/v-cloud/refs/heads/main/33983.png"},
@@ -1070,6 +1101,18 @@ function renderGallery() {
           alt="${esc(photo.alt)}"
           loading="lazy"
         >
+      </button>
+    `)
+    .join("");
+}
+function renderDormitoryGallery() {
+  const grid = document.getElementById("dormitoryGalleryGrid");
+  grid.innerHTML = CONFIG.dormitoryPhotos
+    .map((photo, index) => ({ photo, index }))
+    .filter(({ photo }) => photo.src && photo.src.trim() !== "")
+    .map(({ photo, index }) => `
+      <button class="gallery-item" type="button" data-dormitory-gallery="${index}" aria-label="Buka ${esc(photo.alt)}">
+        <img src="${esc(photo.src)}" alt="${esc(photo.alt)}" loading="lazy">
       </button>
     `)
     .join("");
@@ -1306,7 +1349,7 @@ function initRoyalDecree(){
 }
 
 document.addEventListener("DOMContentLoaded",()=>{
- initPageLoader();renderGallery();renderOutfits();renderStories();renderLeadership();renderMembers();initRoutineCardSlides();initDynamicImages();initRoutineSlider();observeReveal();initRoyalInteractions();initRoyalDecree();initRoyalMusic();startSlider();
+ initPageLoader();renderGallery();renderDormitoryGallery();renderOutfits();renderStories();renderLeadership();renderMembers();initRoutineCardSlides();initDynamicImages();initRoutineSlider();observeReveal();initRoyalInteractions();initRoyalDecree();initRoyalMusic();startSlider();
  const route=()=>changeTab(location.hash.slice(1)||"beranda");route();window.addEventListener("hashchange",route);
  document.querySelectorAll(".nav-link").forEach(b=>b.addEventListener("click",()=>{const tab=b.dataset.tab;if(location.hash!==`#${tab}`)location.hash=tab;changeTab(tab)}));
  document.getElementById("menuToggle").addEventListener("click",e=>{const menu=document.getElementById("navLinks");menu.classList.toggle("open");e.currentTarget.setAttribute("aria-expanded",String(menu.classList.contains("open")))});
@@ -1315,10 +1358,10 @@ document.addEventListener("DOMContentLoaded",()=>{
  document.getElementById("togglePlay").addEventListener("click",e=>{playing=!playing;e.currentTarget.textContent=playing?"Jeda":"Putar";startSlider()});
  let touchStart=0;document.getElementById("heroSlider").addEventListener("touchstart",e=>touchStart=e.changedTouches[0].screenX,{passive:true});document.getElementById("heroSlider").addEventListener("touchend",e=>{let d=e.changedTouches[0].screenX-touchStart;if(Math.abs(d)>45){showSlide(slideIndex+(d<0?1:-1));startSlider()}},{passive:true});
  document.querySelectorAll(".read-more").forEach(btn=>btn.addEventListener("click",()=>{const speech=btn.previousElementSibling;speech.classList.toggle("open");btn.textContent=speech.classList.contains("open")?"Tutup":"Baca selengkapnya"}));
- const lightbox=document.getElementById("lightbox"), lbImg=document.getElementById("lightboxImage"),lbCap=document.getElementById("lightboxCaption");let galleryIndex=0;
- function openLightbox(i){galleryIndex=i;const item=CONFIG.galleryPhotos[i];if(!item.src){lbImg.removeAttribute("src");lbImg.style.display="none";lbCap.textContent=`${item.alt} — ${item.caption}`}else{lbImg.style.display="block";lbImg.src=item.src;lbImg.alt=item.alt;lbCap.textContent=item.caption}lightbox.classList.add("open")}
- function closeLightbox(){lightbox.classList.remove("open")}function cycleLightbox(step){openLightbox((galleryIndex+step+CONFIG.galleryPhotos.length)%CONFIG.galleryPhotos.length)}
- document.getElementById("galleryGrid").addEventListener("click",e=>{const b=e.target.closest("[data-gallery]");if(b)openLightbox(+b.dataset.gallery)});document.getElementById("lightboxClose").addEventListener("click",closeLightbox);document.getElementById("lightboxPrev").addEventListener("click",()=>cycleLightbox(-1));document.getElementById("lightboxNext").addEventListener("click",()=>cycleLightbox(1));lightbox.addEventListener("click",e=>{if(e.target===lightbox)closeLightbox()});
+   const lightbox=document.getElementById("lightbox"), lbImg=document.getElementById("lightboxImage"),lbCap=document.getElementById("lightboxCaption");let galleryIndex=0,lightboxPhotos=CONFIG.galleryPhotos;
+  function openLightbox(i, photos=CONFIG.galleryPhotos){lightboxPhotos=photos;galleryIndex=i;const item=lightboxPhotos[i];lbImg.style.display="block";lbImg.src=item.src;lbImg.alt=item.alt;lbCap.textContent=item.caption||item.alt;lightbox.classList.add("open")}
+  function closeLightbox(){lightbox.classList.remove("open")}function cycleLightbox(step){openLightbox((galleryIndex+step+lightboxPhotos.length)%lightboxPhotos.length,lightboxPhotos)}
+  document.getElementById("galleryGrid").addEventListener("click",e=>{const b=e.target.closest("[data-gallery]");if(b)openLightbox(+b.dataset.gallery)});document.getElementById("dormitoryGalleryGrid").addEventListener("click",e=>{const b=e.target.closest("[data-dormitory-gallery]");if(b)openLightbox(+b.dataset.dormitoryGallery,CONFIG.dormitoryPhotos)});document.getElementById("lightboxClose").addEventListener("click",closeLightbox);document.getElementById("lightboxPrev").addEventListener("click",()=>cycleLightbox(-1));document.getElementById("lightboxNext").addEventListener("click",()=>cycleLightbox(1));lightbox.addEventListener("click",e=>{if(e.target===lightbox)closeLightbox()});
  document.addEventListener("keydown",e=>{if(!lightbox.classList.contains("open"))return;if(e.key==="Escape")closeLightbox();if(e.key==="ArrowLeft")cycleLightbox(-1);if(e.key==="ArrowRight")cycleLightbox(1)});
  const toTop=document.getElementById("toTop");window.addEventListener("scroll",()=>toTop.classList.toggle("show",window.scrollY>450));toTop.addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));
 });
