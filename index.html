@@ -91,6 +91,10 @@
         <div class="slide">
          <img src="https://res.cloudinary.com/oce0lebd/image/upload/v1796179234/anggota_veternitirs-100kb.jpg" alt="Anggota Veterna"><span class="slide-caption">Satu angkatan, satu cerita</span>
         </div>
+        <div class="spectrum-visualizer" id="spectrumVisualizer" role="img" aria-label="Visualizer spektrum frekuensi audio, aktif saat musik diputar">
+         <span class="spectrum-label">AUDIO SPECTRUM</span>
+         <div class="spectrum-bars" id="spectrumBars" aria-hidden="true"></div>
+        </div>
         <div class="slider-controls">
          <button class="round-control" id="prevSlide" aria-label="Foto sebelumnya">‹</button><button class="round-control" id="nextSlide" aria-label="Foto berikutnya">›</button>
         </div>
@@ -333,9 +337,13 @@
         <div class="breadcrumb">
          Beranda / Galery
         </div>
-        <h1>Galery Veterna</h1>
+        <h1>Galery </h1>
        </div>
        <p class="small">Fragmen kebersamaan dalam satu perjalanan.</p>
+      </div>
+      <div class="spectrum-visualizer" role="img" aria-label="Visualizer spektrum frekuensi audio, aktif saat musik diputar">
+       <span class="spectrum-label">AUDIO SPECTRUM</span>
+       <div class="spectrum-bars" aria-hidden="true"></div>
       </div>
      </div>
      <section class="section white">
@@ -348,7 +356,7 @@
         <div class="eyebrow">
          50 ruang dokumentasi
         </div>
-        <h2>Galery Veterna</h2>
+        <h2>Galery</h2>
         <p>Kumpulan Dokumentasi kenangan teriandah angkatan Veterna sabagai kekuatan Solidaritas dan semangat akan harapan yang akan datang.</p>
        </div>
        <div id="galleryGrid" class="masonry" aria-label="Galeri foto Veterna"></div>
@@ -413,9 +421,13 @@
         <div class="breadcrumb">
          Beranda / Outfit
         </div>
-        <h1>Outfit Veterna</h1>
+        <h1>Outfit</h1>
        </div>
        <p class="small">Identitas yang dikenakan dengan bangga.</p>
+      </div>
+      <div class="spectrum-visualizer" role="img" aria-label="Visualizer spektrum frekuensi audio, aktif saat musik diputar">
+       <span class="spectrum-label">AUDIO SPECTRUM</span>
+       <div class="spectrum-bars" aria-hidden="true"></div>
       </div>
      </div>
      <section class="section white">
@@ -438,9 +450,13 @@
         <div class="breadcrumb">
          Beranda / Storyboard
         </div>
-        <h1>Storyboard Veterna</h1>
+        <h1>Storyboard</h1>
        </div>
        <p class="small">Satu garis waktu, banyak cerita.</p>
+      </div>
+      <div class="spectrum-visualizer" role="img" aria-label="Visualizer spektrum frekuensi audio, aktif saat musik diputar">
+       <span class="spectrum-label">AUDIO SPECTRUM</span>
+       <div class="spectrum-bars" aria-hidden="true"></div>
       </div>
      </div>
      <section class="section routine-section" aria-labelledby="routine-title">
@@ -508,6 +524,10 @@
        </div>
        <p class="small">Ruang gerak, kepemimpinan, dan karya.</p>
       </div>
+      <div class="spectrum-visualizer" role="img" aria-label="Visualizer spektrum frekuensi audio, aktif saat musik diputar">
+       <span class="spectrum-label">AUDIO SPECTRUM</span>
+       <div class="spectrum-bars" aria-hidden="true"></div>
+      </div>
      </div>
      <section class="section white">
       <div class="content-wrap" id="leadershipContent"></div>
@@ -523,6 +543,10 @@
         <h1>Members</h1>
        </div>
        <p class="small">Kader, kelas, kamar, halaqoh, dan karya.</p>
+      </div>
+      <div class="spectrum-visualizer" role="img" aria-label="Visualizer spektrum frekuensi audio, aktif saat musik diputar">
+       <span class="spectrum-label">AUDIO SPECTRUM</span>
+       <div class="spectrum-bars" aria-hidden="true"></div>
       </div>
      </div>
      <section class="section white">
@@ -1361,6 +1385,67 @@ function initRoyalMusic(){
  let current=0;
  const audio=new Audio();
  audio.preload="metadata";
+ audio.crossOrigin="anonymous";
+   const spectrumGroups=[...document.querySelectorAll(".spectrum-bars")].map(container=>{
+   const bars=[];
+   for(let i=0;i<28;i++){
+    const bar=document.createElement("span");
+    bar.className="spectrum-bar";
+    bar.style.setProperty("--bar-index",String(i));
+    container.appendChild(bar);
+    bars.push(bar);
+   }
+   return bars;
+  });
+  const spectrum=spectrumGroups.flat();
+
+ let audioContext=null,analyser=null,frequencyData=null,spectrumFrame=0;
+ function prepareAnalyser(){
+  const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+  if(!AudioContextClass||!spectrum.length)return false;
+  try{
+   if(!audioContext){
+    audioContext=new AudioContextClass();
+    analyser=audioContext.createAnalyser();
+    analyser.fftSize=2048;
+    analyser.smoothingTimeConstant=.82;
+    const source=audioContext.createMediaElementSource(audio);
+    source.connect(analyser);
+    analyser.connect(audioContext.destination);
+    frequencyData=new Uint8Array(analyser.frequencyBinCount);
+   }
+   if(audioContext.state==="suspended")audioContext.resume().catch(()=>{});
+   return true;
+  }catch(error){
+   console.warn("Visualizer audio tidak tersedia:",error);
+   return false;
+  }
+ }
+   function resetSpectrum(){
+   spectrum.forEach(bar=>bar.style.transform="scaleY(.06)");
+  }
+  function drawSpectrum(){
+   if(!analyser||audio.paused){spectrumFrame=0;resetSpectrum();return}
+   analyser.getByteFrequencyData(frequencyData);
+   const length=frequencyData.length;
+   spectrumGroups.forEach(bars=>bars.forEach((bar,index)=>{
+    const start=Math.floor(Math.pow(index/bars.length,2.2)*length);
+    const end=Math.max(start+1,Math.floor(Math.pow((index+1)/bars.length,2.2)*length));
+    let total=0;
+    for(let bin=start;bin<Math.min(end,length);bin++)total+=frequencyData[bin];
+    const average=total/Math.max(1,Math.min(end,length)-start);
+    const level=.06+(average/255)*.94;
+    bar.style.transform=`scaleY(${level.toFixed(3)})`;
+   }));
+   spectrumFrame=requestAnimationFrame(drawSpectrum);
+  }
+
+ function startSpectrum(){
+  if(!prepareAnalyser())return;
+  cancelAnimationFrame(spectrumFrame);
+  spectrumFrame=requestAnimationFrame(drawSpectrum);
+ }
+ resetSpectrum();
  const button=document.createElement("button");
  button.id="royalMusic";
  button.className="royal-music";
@@ -1401,6 +1486,7 @@ function initRoyalMusic(){
  }
  async function play(){
   panel.hidden=false;
+  prepareAnalyser();
   try{await audio.play()}catch{panel.querySelector(".royal-audio-error").hidden=false}
  }
  function updatePlayback(){
@@ -1445,8 +1531,8 @@ function initRoyalMusic(){
   panel.querySelector(".royal-current-time").textContent=formatTime(audio.currentTime);
  });
  audio.addEventListener("loadedmetadata",()=>panel.querySelector(".royal-duration").textContent=formatTime(audio.duration));
- audio.addEventListener("play",updatePlayback);
- audio.addEventListener("pause",updatePlayback);
+ audio.addEventListener("play",()=>{updatePlayback();startSpectrum()});
+ audio.addEventListener("pause",()=>{updatePlayback();cancelAnimationFrame(spectrumFrame);spectrumFrame=0;resetSpectrum()});
  audio.addEventListener("ended",()=>selectTrack(current+1));
  audio.addEventListener("error",()=>{panel.querySelector(".royal-audio-error").hidden=false});
  updateTrack();
