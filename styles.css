@@ -508,5 +508,62 @@ html {
    .bug-report-box { align-items: flex-start; flex-direction: column; padding: 18px; }
    .royal-comments-frame { padding: 12px; border-radius: 15px; }
  }
+
+/* Live frequency bars positioned on the right side of the home slider. */
+.spectrum-visualizer {
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  right: clamp(18px, 5vw, 64px);
+  display: grid;
+  justify-items: center;
+  gap: 11px;
+  width: clamp(120px, 18vw, 210px);
+  transform: translateY(-50%);
+  pointer-events: none;
+  filter: drop-shadow(0 2px 9px #050b25a8);
+}
+.spectrum-label {
+  color: #f6d993;
+  font-size: .64rem;
+  font-weight: 800;
+  letter-spacing: .2em;
+  text-shadow: 0 1px 7px #000;
+}
+.spectrum-bars {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(2px, .35vw, 5px);
+  width: 100%;
+  height: clamp(110px, 19vh, 190px);
+}
+.spectrum-bar {
+  flex: 1 1 0;
+  min-width: 2px;
+  max-width: 7px;
+  height: 100%;
+  border: 1px solid #fff0b388;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #fff4c7 0%, #e0bf72 35%, #b47a37 100%);
+  box-shadow: 0 0 9px #e0bf7266;
+  transform: scaleY(.06);
+  transition: transform 75ms linear;
+}
+@media (max-width: 800px) {
+  .spectrum-visualizer { right: 16px; width: clamp(76px, 17vw, 128px); }
+  .spectrum-bars { height: clamp(90px, 15vh, 145px); gap: 2px; }
+  .spectrum-label { font-size: .52rem; letter-spacing: .12em; }
+}
+@media (max-width: 520px) {
+  .spectrum-visualizer { right: 12px; width: 72px; }
+  .spectrum-bars { height: 88px; gap: 1px; }
+  .spectrum-label { font-size: .45rem; letter-spacing: .08em; }
+  .spectrum-bar { min-width: 1px; border-width: 0; }
+  .hero-grid > div:first-child { padding-right: 82px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spectrum-bar { transition: none; }
+ }
   .royal-comments-frame { padding: 12px; border-radius: 15px; }
 }
